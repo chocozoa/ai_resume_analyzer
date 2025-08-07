@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    @font-face {
+        font-family: 'Pretendard Variable';
+        font-weight: 45 920;
+        font-style: normal;
+        font-display: swap;
+        src: local('Pretendard Variable'), url('/fonts/PretendardVariable.woff2') format('woff2-variations');
+    }
+
+    :root {
+        --foreground-rgb: 0, 0, 0;
+        --background-start-rgb: 214, 219, 220;
+        --background-end-rgb: 255, 255, 255;
+    }
+
+    .dark {
+        --foreground-rgb: 255, 255, 255;
+        --background-start-rgb: 0, 0, 0;
+        --background-end-rgb: 0, 0, 0;
+    }
+
+    body {
+        color: rgb(var(--foreground-rgb));
+        background: rgb(var(--background-end-rgb));
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --foreground-rgb: 255, 255, 255;
+        --background-start-rgb: 0, 0, 0;
+        --background-end-rgb: 0, 0, 0;
+    }
+}
+
+@layer components {
+    .headline-gradient {
+        @apply text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .animate-shine {
+        animation: shine 4s infinite;
+    }
+
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .animate-float-slower {
+        animation: float 5s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+        animation: float-reverse 4s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+        from {
+            left: -100%;
+        }
+        to {
+            left: 100%;
+        }
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    @keyframes float-reverse {
+        0% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(10px);
+        }
+        100% {
+            transform: translateY(0px);
+        }
+    }
+}
+
+textarea {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.8;
+    color: #333;
+}
+
+.whitespace-pre-wrap {
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+}

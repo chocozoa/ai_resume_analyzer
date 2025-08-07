@@ -1,0 +1,21 @@
+# 가상 환경
+venv/
+.venv/
+
+# Python 기본 캐시 파일
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Mac OS
+.DS_Store
+
+# VSCode 설정파일
+.vscode/
+
+# 환경 변수
+.env
+
+venv/
+
+/backend/venv/
